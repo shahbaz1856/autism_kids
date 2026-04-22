@@ -115,7 +115,7 @@ const DailyTasksScreen = () => {
     <ScreenLayout>
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-black text-foreground tracking-tight">{t("tasks.title")}</h1>
+          <h1 className="text-2xl font-black text-foreground tracking-tight">Today's Challenges</h1>
           <p className="text-sm font-medium text-muted-foreground">{t("tasks.subtitle")}</p>
         </div>
         <div className="flex items-center gap-3">

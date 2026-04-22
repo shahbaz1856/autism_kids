@@ -21,9 +21,11 @@ const iconMap: Record<string, typeof Sun> = {
   wake: Sun, sleep: Moon, school: BookOpen, eat: Utensils, bath: Bath, play: Gamepad2, bed: Bed, other: Clock,
 };
 
-const RoutineBuilderScreen = () => {
+const RoutineBuilderScreen = ({ embedded = false }: { embedded?: boolean } = {}) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const Wrapper = ({ children }: { children: import("react").ReactNode }) =>
+    embedded ? <>{children}</> : <ScreenLayout>{children}</ScreenLayout>;
   const [items, setItems] = useState<RoutineItem[]>([]);
   const [showAdd, setShowAdd] = useState(false);
   const [newTime, setNewTime] = useState("08:00");
@@ -111,21 +113,30 @@ const RoutineBuilderScreen = () => {
   const completedCount = items.filter((i) => i.completed).length;
 
   return (
-    <ScreenLayout>
-      <div className="flex items-center gap-3 mb-6">
-        <button onClick={() => navigate(-1)} className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card shadow-card">
-          <ArrowLeft className="h-5 w-5 text-foreground" />
-        </button>
-        <div className="flex-1">
-          <h1 className="text-2xl font-black text-foreground tracking-tight">{t("routine.title")}</h1>
-          <p className="text-sm font-medium text-muted-foreground">{t("routine.subtitle")}</p>
-        </div>
-        {items.length > 0 && (
-          <button onClick={handlePrint} className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card shadow-card group hover:bg-primary transition-colors">
-            <Printer className="h-5 w-5 text-primary group-hover:text-primary-foreground" />
+    <Wrapper>
+      {!embedded && (
+        <div className="flex items-center gap-3 mb-6">
+          <button onClick={() => navigate(-1)} className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card shadow-card">
+            <ArrowLeft className="h-5 w-5 text-foreground" />
           </button>
-        )}
-      </div>
+          <div className="flex-1">
+            <h1 className="text-2xl font-black text-foreground tracking-tight">{t("routine.title")}</h1>
+            <p className="text-sm font-medium text-muted-foreground">{t("routine.subtitle")}</p>
+          </div>
+          {items.length > 0 && (
+            <button onClick={handlePrint} className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card shadow-card group hover:bg-primary transition-colors">
+              <Printer className="h-5 w-5 text-primary group-hover:text-primary-foreground" />
+            </button>
+          )}
+        </div>
+      )}
+      {embedded && items.length > 0 && (
+        <div className="mb-3 flex justify-end">
+          <button onClick={handlePrint} className="flex h-9 items-center gap-1.5 rounded-xl bg-card px-3 shadow-card text-xs font-bold text-primary">
+            <Printer className="h-4 w-4" /> Print
+          </button>
+        </div>
+      )}
 
       {/* Progress */}
       {items.length > 0 && (
@@ -251,7 +262,7 @@ const RoutineBuilderScreen = () => {
           <Plus className="h-6 w-6 stroke-[3]" /> {t("routine.add_form.btn_add_activity")}
         </Button>
       )}
-    </ScreenLayout>
+    </Wrapper>
   );
 };
 

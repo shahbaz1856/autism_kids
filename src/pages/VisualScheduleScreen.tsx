@@ -20,13 +20,15 @@ type ScheduleItem = {
 
 const KEY = "visual_schedule_v1";
 
-const VisualScheduleScreen = () => {
+const VisualScheduleScreen = ({ embedded = false }: { embedded?: boolean } = {}) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { activeProfile } = useProfiles();
+  const Wrapper = ({ children }: { children: import("react").ReactNode }) =>
+    embedded ? <>{children}</> : <ScreenLayout>{children}</ScreenLayout>;
   if (!activeProfile) {
     return (
-      <ScreenLayout>
+      <Wrapper>
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <AlertCircle className="mb-4 h-12 w-12 text-muted-foreground/40" />
           <h2 className="mb-1 text-lg font-bold text-foreground">No Profile Selected</h2>
@@ -35,7 +37,7 @@ const VisualScheduleScreen = () => {
             Go to Profiles
           </Button>
         </div>
-      </ScreenLayout>
+      </Wrapper>
     );
   }
 
@@ -91,27 +93,36 @@ const VisualScheduleScreen = () => {
   const reset = () => setItems((prev) => prev.map((it) => ({ ...it, done: false })));
 
   return (
-    <ScreenLayout>
-      <div className="flex items-center gap-4 mb-6">
-        <button 
-          onClick={() => navigate(-1)} 
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card shadow-card hover:bg-secondary transition-colors"
-        >
-          <ArrowLeft className="h-5 w-5 text-foreground" />
-        </button>
-        <div className="flex-1">
-          <h1 className="text-xl font-black text-foreground tracking-tight">{t("schedule.title")}</h1>
-          <p className="text-xs font-bold text-muted-foreground">
-            {t("schedule.subtitle", { name: activeProfile.name })}
-          </p>
+    <Wrapper>
+      {!embedded && (
+        <div className="flex items-center gap-4 mb-6">
+          <button 
+            onClick={() => navigate(-1)} 
+            className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card shadow-card hover:bg-secondary transition-colors"
+          >
+            <ArrowLeft className="h-5 w-5 text-foreground" />
+          </button>
+          <div className="flex-1">
+            <h1 className="text-xl font-black text-foreground tracking-tight">{t("schedule.title")}</h1>
+            <p className="text-xs font-bold text-muted-foreground">
+              {t("schedule.subtitle", { name: activeProfile.name })}
+            </p>
+          </div>
+          <button 
+            onClick={reset} 
+            className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card shadow-card hover:scale-105 active:scale-95 transition-all"
+          >
+            <CheckCircle2 className="h-5 w-5 text-primary" />
+          </button>
         </div>
-        <button 
-          onClick={reset} 
-          className="flex h-10 w-10 items-center justify-center rounded-2xl bg-card shadow-card hover:scale-105 active:scale-95 transition-all"
-        >
-          <CheckCircle2 className="h-5 w-5 text-primary" />
-        </button>
-      </div>
+      )}
+      {embedded && (
+        <div className="mb-3 flex justify-end">
+          <button onClick={reset} className="flex h-9 items-center gap-1.5 rounded-xl bg-card px-3 shadow-card text-xs font-bold text-primary">
+            <CheckCircle2 className="h-4 w-4" /> Reset
+          </button>
+        </div>
+      )}
 
       <motion.div 
         initial={{ opacity: 0, y: 10 }}
@@ -234,7 +245,7 @@ const VisualScheduleScreen = () => {
             <span className="text-[10px] font-black uppercase tracking-widest italic text-center">Helping {activeProfile.name} thrive one step at a time</span>
          </div>
       </div>
-    </ScreenLayout>
+    </Wrapper>
   );
 };
 

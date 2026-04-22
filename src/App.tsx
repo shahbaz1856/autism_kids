@@ -26,9 +26,7 @@ const HistoryScreen = lazy(() => import("./pages/HistoryScreen"));
 const ProgressDashboard = lazy(() => import("./pages/ProgressDashboard"));
 const TherapyGamesScreen = lazy(() => import("./pages/TherapyGamesScreen"));
 const DailyTasksScreen = lazy(() => import("./pages/DailyTasksScreen"));
-const CalmModeScreen = lazy(() => import("./pages/CalmModeScreen"));
 const SensoryScannerScreen = lazy(() => import("./pages/SensoryScannerScreen"));
-const RoutineBuilderScreen = lazy(() => import("./pages/RoutineBuilderScreen"));
 const ParentWellnessScreen = lazy(() => import("./pages/ParentWellnessScreen"));
 const SleepScreen = lazy(() => import("./pages/SleepScreen"));
 const SiblingGuideScreen = lazy(() => import("./pages/SiblingGuideScreen"));
@@ -37,6 +35,8 @@ const DoctorConnectScreen = lazy(() => import("./pages/DoctorConnectScreen"));
 const VisualScheduleScreen = lazy(() => import("./pages/VisualScheduleScreen"));
 const RewardsScreen = lazy(() => import("./pages/RewardsScreen"));
 const CalmToolkitScreen = lazy(() => import("./pages/CalmToolkitScreen"));
+const CalmScreen = lazy(() => import("./pages/CalmScreen"));
+const ScheduleScreen = lazy(() => import("./pages/ScheduleScreen"));
 const RemindersScreen = lazy(() => import("./pages/RemindersScreen"));
 const BackupScreen = lazy(() => import("./pages/BackupScreen"));
 const SettingsScreen = lazy(() => import("./pages/SettingsScreen"));
@@ -76,9 +76,12 @@ const AuthedRoutes = () => {
           <Route path="/progress" element={<ProgressDashboard />} />
           <Route path="/therapy-games" element={<TherapyGamesScreen />} />
           <Route path="/daily-tasks" element={<DailyTasksScreen />} />
-          <Route path="/calm-mode" element={<CalmModeScreen />} />
+          <Route path="/calm" element={<CalmScreen />} />
+          <Route path="/calm-mode" element={<CalmScreen />} />
+          <Route path="/calm-toolkit-legacy" element={<CalmToolkitScreen />} />
           <Route path="/sensory-scanner" element={<SensoryScannerScreen />} />
-          <Route path="/routine-builder" element={<RoutineBuilderScreen />} />
+          <Route path="/schedule" element={<ScheduleScreen />} />
+          <Route path="/routine-builder" element={<ScheduleScreen />} />
           <Route path="/parent-wellness" element={<ParentWellnessScreen />} />
           <Route path="/sleep" element={<SleepScreen />} />
           <Route path="/sibling-guide" element={<SiblingGuideScreen />} />

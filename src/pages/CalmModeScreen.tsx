@@ -221,7 +221,7 @@ const CalmSounds = ({ onBack }: { onBack: () => void }) => {
   );
 };
 
-const CalmModeScreen = () => {
+const CalmModeScreen = ({ embedded = false }: { embedded?: boolean } = {}) => {
   const { t } = useTranslation();
   const [phase, setPhase] = useState<CalmPhase>("menu");
 
@@ -230,6 +230,54 @@ const CalmModeScreen = () => {
     { id: "calming-steps" as CalmPhase, title: t("calm.steps.title"), description: t("calm.steps.desc"), icon: Heart, color: "text-destructive", bg: "bg-destructive/10" },
     { id: "sounds" as CalmPhase, title: t("calm.sounds.title"), description: t("calm.sounds.desc"), icon: Music, color: "text-accent", bg: "bg-accent/10" },
   ];
+
+  if (embedded) {
+    return (
+      <AnimatePresence mode="wait">
+        {phase === "menu" ? (
+          <motion.div key="menu" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
+            <div className="space-y-3">
+              {options.map((opt, i) => (
+                <motion.button
+                  key={opt.id}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.08 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setPhase(opt.id)}
+                  className="flex w-full items-center gap-4 rounded-2xl border border-border/40 bg-card p-4 text-left shadow-card transition-all hover:shadow-card-hover"
+                >
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${opt.bg}`}>
+                    <opt.icon className={`h-6 w-6 ${opt.color}`} />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-sm font-bold text-foreground">{opt.title}</h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{opt.description}</p>
+                  </div>
+                  <ChevronRight className="h-4 w-4 text-muted-foreground/40" />
+                </motion.button>
+              ))}
+            </div>
+            <p className="mt-6 px-2 text-center text-[11px] italic leading-relaxed text-muted-foreground">
+              {t("calm.tip_footer")}
+            </p>
+          </motion.div>
+        ) : phase === "breathing" ? (
+          <motion.div key="breathing" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+            <BreathingExercise onBack={() => setPhase("menu")} />
+          </motion.div>
+        ) : phase === "calming-steps" ? (
+          <motion.div key="steps" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+            <CalmingSteps onBack={() => setPhase("menu")} />
+          </motion.div>
+        ) : (
+          <motion.div key="sounds" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+            <CalmSounds onBack={() => setPhase("menu")} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-secondary/30">

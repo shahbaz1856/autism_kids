@@ -28,7 +28,7 @@ function saveJson<T>(key: string, value: T) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
-const CalmToolkitScreen = () => {
+const CalmToolkitScreen = ({ embedded = false }: { embedded?: boolean } = {}) => {
   const navigate = useNavigate();
   const { activeProfile } = useProfiles();
   const firstThenKey = useMemo(() => makeScopedKey(activeProfile.id, FIRST_THEN_KEY), [activeProfile.id]);
@@ -58,17 +58,22 @@ const CalmToolkitScreen = () => {
     { emoji: "😴", label: "Tired" },
   ];
 
+  const Wrapper = ({ children }: { children: import("react").ReactNode }) =>
+    embedded ? <>{children}</> : <ScreenLayout>{children}</ScreenLayout>;
+
   return (
-    <ScreenLayout>
-      <div className="flex items-center gap-3 mb-4">
-        <button onClick={() => navigate(-1)} className="flex h-9 w-9 items-center justify-center rounded-xl bg-card shadow-card">
-          <ArrowLeft className="h-4 w-4 text-foreground" />
-        </button>
-        <div className="flex-1">
-          <h1 className="text-lg font-bold text-foreground">Calm Toolkit</h1>
-          <p className="text-xs text-muted-foreground">{activeProfile.name} • quick support cards</p>
+    <Wrapper>
+      {!embedded && (
+        <div className="flex items-center gap-3 mb-4">
+          <button onClick={() => navigate(-1)} className="flex h-9 w-9 items-center justify-center rounded-xl bg-card shadow-card">
+            <ArrowLeft className="h-4 w-4 text-foreground" />
+          </button>
+          <div className="flex-1">
+            <h1 className="text-lg font-bold text-foreground">Calm Toolkit</h1>
+            <p className="text-xs text-muted-foreground">{activeProfile.name} • quick support cards</p>
+          </div>
         </div>
-      </div>
+      )}
 
       <Card className="border-0 shadow-card mb-3">
         <CardContent className="p-4">

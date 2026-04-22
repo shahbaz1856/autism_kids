@@ -11,8 +11,8 @@ const BottomNav = () => {
   const navItems = [
     { path: "/", icon: Home, label: t("nav.home") },
     { path: "/therapy-games", icon: Gamepad2, label: t("nav.games") },
-    { path: "/calm-mode", icon: Heart, label: t("nav.calm") },
-    { path: "/daily-tasks", icon: ListChecks, label: t("nav.tasks") },
+    { path: "/calm", icon: Heart, label: t("nav.calm") },
+    { path: "/daily-tasks", icon: ListChecks, label: "Today" },
     { path: "/parents-guidance", icon: BookOpen, label: t("nav.guide") },
   ];
 
