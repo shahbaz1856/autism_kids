@@ -1,7 +1,11 @@
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Camera, ClipboardList, Shield, ArrowRight, ChevronRight, Gamepad2, Heart, ListChecks, BarChart3, Eye, CalendarClock, SmilePlus, Moon, Users, Award, Bell, LayoutList, Hand, SlidersHorizontal, Stethoscope, AlertCircle } from "lucide-react";
+import {
+  Camera, ClipboardList, Shield, ArrowRight, ChevronRight, Gamepad2, Heart, ListChecks,
+  BarChart3, Eye, CalendarClock, SmilePlus, Moon, Users, Award, Bell, LayoutList, Hand,
+  SlidersHorizontal, Stethoscope, Sparkles,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ScreenLayout from "@/components/ScreenLayout";
 import heroImage from "@/assets/hero-illustration.jpg";
@@ -18,8 +22,6 @@ const Index = () => {
   }, []);
 
   const steps = [
-
-
     { icon: Camera, title: t("home.steps.capture.title"), description: t("home.steps.capture.desc"), route: "/capture" },
     { icon: ClipboardList, title: t("home.steps.questionnaire.title"), description: t("home.steps.questionnaire.desc"), route: "/questionnaire" },
     { icon: Shield, title: t("home.steps.results.title"), description: t("home.steps.results.desc"), route: "/results" },
@@ -44,75 +46,123 @@ const Index = () => {
     { icon: Stethoscope, title: t("home.features.doctor_connect"), description: t("home.features.doctor_connect_desc"), route: "/doctor-connect", color: "text-primary", bg: "bg-primary/10" },
   ];
 
-
   return (
     <ScreenLayout>
-      {/* Hero */}
-      <div className="mb-6 overflow-hidden rounded-2xl shadow-card">
-        <img src={heroImage} alt="Parent and child illustration" className="h-48 w-full object-cover" loading="lazy" />
-      </div>
-
-      <div className="mb-2 flex items-end justify-between gap-3">
-        <h1 className="text-2xl font-bold text-foreground">{t("home.title")}</h1>
+      {/* Top bar */}
+      <div className="mb-5 flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl gradient-primary shadow-card">
+            <Sparkles className="h-4.5 w-4.5 text-primary-foreground" strokeWidth={2.4} />
+          </div>
+          <div className="leading-tight">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Kind Minds</p>
+            <p className="text-[13px] font-bold text-foreground" data-testid="text-active-profile">
+              Hi, {activeProfile?.name || "there"}
+            </p>
+          </div>
+        </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => navigate("/settings")} className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary hover:bg-secondary/70 transition-colors">
-            <SlidersHorizontal className="h-4 w-4 text-secondary-foreground" />
+          <button
+            onClick={() => navigate("/profiles")}
+            data-testid="button-profiles"
+            className="flex h-9 items-center gap-1.5 rounded-full bg-secondary px-3 text-[11px] font-semibold text-secondary-foreground transition-colors hover:bg-secondary/70"
+          >
+            <Users className="h-3.5 w-3.5" />
+            Switch
           </button>
-          <button onClick={() => navigate("/profiles")} className="rounded-full bg-secondary px-3 py-1.5 text-[11px] font-bold text-secondary-foreground hover:bg-secondary/70 transition-colors">
-            {activeProfile?.name || t("common.loading")}
+          <button
+            onClick={() => navigate("/settings")}
+            data-testid="button-settings"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors hover:bg-secondary/70"
+            aria-label="Settings"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
           </button>
         </div>
       </div>
-      <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
-        {t("home.description")}
-      </p>
+
+      {/* Hero card */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative mb-6 overflow-hidden rounded-3xl shadow-elevated"
+      >
+        <img src={heroImage} alt="" className="h-44 w-full object-cover" loading="lazy" />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+          <h1 className="text-xl font-extrabold leading-tight" data-testid="text-home-title">
+            {t("home.title")}
+          </h1>
+          <p className="mt-1 text-[12px] leading-relaxed opacity-90 line-clamp-2">
+            {t("home.description")}
+          </p>
+        </div>
+      </motion.div>
 
       {/* Steps */}
-      <div className="mb-6 space-y-3">
+      <div className="mb-3 flex items-center gap-2">
+        <span className="h-4 w-1 rounded-full bg-primary" />
+        <h2 className="text-[13px] font-bold uppercase tracking-wide text-foreground">How it works</h2>
+      </div>
+      <div className="mb-5 space-y-2.5">
         {steps.map((step, i) => (
-          <motion.button key={step.title} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.1 }}
+          <motion.button
+            key={step.title}
+            initial={{ opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.1 + i * 0.08 }}
             onClick={() => navigate(step.route)}
-            className="flex w-full items-center gap-3 rounded-xl bg-card p-4 shadow-card text-left transition-all hover:shadow-card-hover group active:scale-[0.98]"
+            data-testid={`button-step-${i}`}
+            className="group flex w-full items-center gap-3 rounded-2xl border border-border/60 bg-card p-3.5 text-left shadow-card transition-all hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.98]"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg gradient-primary">
-              <step.icon className="h-5 w-5 text-primary-foreground" />
+            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl gradient-primary text-primary-foreground shadow-card">
+              <step.icon className="h-5 w-5" />
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[9px] font-extrabold text-accent-foreground">
+                {i + 1}
+              </span>
             </div>
-            <div className="flex-1">
-              <h3 className="text-sm font-bold text-foreground">{step.title}</h3>
-              <p className="text-[11px] text-muted-foreground leading-tight">{step.description}</p>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-[13px] font-bold text-foreground">{step.title}</h3>
+              <p className="text-[11px] leading-snug text-muted-foreground line-clamp-2">{step.description}</p>
             </div>
             <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
           </motion.button>
         ))}
       </div>
 
-      {/* CTA */}
-      <Button onClick={() => navigate("/capture")} className="w-full gap-2 gradient-primary text-primary-foreground border-0 h-13 text-base font-bold rounded-xl shadow-elevated transition-transform active:scale-[0.98]" size="lg">
+      {/* Primary CTA */}
+      <Button
+        onClick={() => navigate("/capture")}
+        data-testid="button-start-screening"
+        className="h-13 w-full gap-2 rounded-2xl border-0 gradient-primary text-base font-bold text-primary-foreground shadow-elevated transition-transform active:scale-[0.98]"
+        size="lg"
+      >
         {t("home.start_screening")} <ArrowRight className="h-4 w-4" />
       </Button>
 
-      {/* Quick Features */}
-      <div className="mt-8 mb-4">
-        <h2 className="mb-4 text-sm font-bold text-foreground flex items-center gap-2">
-          <span className="w-1 h-4 bg-primary rounded-full"></span>
-          {t("home.tools_title")}
-        </h2>
-        <div className="grid grid-cols-2 gap-3">
+      {/* Tools */}
+      <div className="mt-8">
+        <div className="mb-3 flex items-center gap-2">
+          <span className="h-4 w-1 rounded-full bg-accent" />
+          <h2 className="text-[13px] font-bold uppercase tracking-wide text-foreground">{t("home.tools_title")}</h2>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
           {features.map((feat, i) => (
-            <motion.button key={feat.title} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.05 }}
-            onClick={() => {
-              console.log("Navigating to:", feat.route);
-              navigate(feat.route);
-            }}
-            className="flex items-center gap-3 rounded-xl bg-card p-3 shadow-card text-left transition-all hover:shadow-card-hover active:scale-[0.96]"
-
+            <motion.button
+              key={feat.title}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 + i * 0.03 }}
+              onClick={() => navigate(feat.route)}
+              data-testid={`button-feature-${feat.route.replace("/", "")}`}
+              className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-card p-3 text-left shadow-card transition-all hover:shadow-card-hover hover:-translate-y-0.5 active:scale-[0.97]"
             >
-              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${feat.bg}`}>
+              <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${feat.bg}`}>
                 <feat.icon className={`h-4.5 w-4.5 ${feat.color}`} />
               </div>
               <div className="min-w-0">
-                <h3 className="text-[11px] font-bold text-foreground truncate">{feat.title}</h3>
-                <p className="text-[9px] text-muted-foreground truncate">{feat.description}</p>
+                <h3 className="text-[12px] font-bold leading-tight text-foreground line-clamp-1">{feat.title}</h3>
+                <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground line-clamp-2">{feat.description}</p>
               </div>
             </motion.button>
           ))}
@@ -120,9 +170,9 @@ const Index = () => {
       </div>
 
       {/* Disclaimer */}
-      <div className="mt-6 rounded-xl bg-secondary/50 p-4 border border-border/50">
-        <p className="text-[10px] leading-relaxed text-muted-foreground italic">
-          <strong className="text-foreground not-italic font-bold">Disclaimer:</strong> {t("home.disclaimer")}
+      <div className="mt-6 rounded-2xl border border-border/50 bg-secondary/40 p-4">
+        <p className="text-[10.5px] leading-relaxed text-muted-foreground">
+          <strong className="font-bold text-foreground">Disclaimer:</strong> {t("home.disclaimer")}
         </p>
       </div>
     </ScreenLayout>

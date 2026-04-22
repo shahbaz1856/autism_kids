@@ -45,9 +45,12 @@
     --gradient-hero: linear-gradient(160deg, hsl(200 20% 97%), hsl(174 30% 92%));
     --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(200 20% 98%));
 
+    --app-canvas: 200 25% 92%;
+
     --shadow-card: 0 2px 12px -2px hsl(210 30% 15% / 0.06);
     --shadow-card-hover: 0 8px 24px -4px hsl(210 30% 15% / 0.1);
     --shadow-elevated: 0 12px 32px -8px hsl(174 60% 40% / 0.15);
+    --shadow-frame: 0 30px 80px -20px hsl(210 30% 15% / 0.18), 0 0 0 1px hsl(200 20% 88% / 0.6);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
