@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,39 +12,47 @@ import { ThemeProvider } from "next-themes";
 import BottomNav from "@/components/BottomNav";
 import ReminderWatcher from "@/components/ReminderWatcher";
 
-import Index from "./pages/Index";
-import CaptureScreen from "./pages/CaptureScreen";
-import QuestionnaireScreen from "./pages/QuestionnaireScreen";
-import AnalyzingScreen from "./pages/AnalyzingScreen";
-import ResultsScreen from "./pages/ResultsScreen";
-import ParentsGuidanceScreen from "./pages/ParentsGuidanceScreen";
-import HistoryScreen from "./pages/HistoryScreen";
-import ProgressDashboard from "./pages/ProgressDashboard";
-import TherapyGamesScreen from "./pages/TherapyGamesScreen";
-import DailyTasksScreen from "./pages/DailyTasksScreen";
-import CalmModeScreen from "./pages/CalmModeScreen";
-import SensoryScannerScreen from "./pages/SensoryScannerScreen";
-import RoutineBuilderScreen from "./pages/RoutineBuilderScreen";
-import ParentWellnessScreen from "./pages/ParentWellnessScreen";
-import SleepScreen from "./pages/SleepScreen";
-import SiblingGuideScreen from "./pages/SiblingGuideScreen";
-import ProfilesScreen from "./pages/ProfilesScreen";
-import DoctorConnectScreen from "./pages/DoctorConnectScreen";
-
-import VisualScheduleScreen from "./pages/VisualScheduleScreen";
-import RewardsScreen from "./pages/RewardsScreen";
-import CalmToolkitScreen from "./pages/CalmToolkitScreen";
-import RemindersScreen from "./pages/RemindersScreen";
-import BackupScreen from "./pages/BackupScreen";
+// Eager-load the entry screens (Auth + Home) for fast first paint.
 import AuthScreen from "./pages/AuthScreen";
-import SettingsScreen from "./pages/SettingsScreen";
-import NotFound from "./pages/NotFound";
+import Index from "./pages/Index";
+
+// Lazy-load all other screens so the initial bundle stays small.
+const CaptureScreen = lazy(() => import("./pages/CaptureScreen"));
+const QuestionnaireScreen = lazy(() => import("./pages/QuestionnaireScreen"));
+const AnalyzingScreen = lazy(() => import("./pages/AnalyzingScreen"));
+const ResultsScreen = lazy(() => import("./pages/ResultsScreen"));
+const ParentsGuidanceScreen = lazy(() => import("./pages/ParentsGuidanceScreen"));
+const HistoryScreen = lazy(() => import("./pages/HistoryScreen"));
+const ProgressDashboard = lazy(() => import("./pages/ProgressDashboard"));
+const TherapyGamesScreen = lazy(() => import("./pages/TherapyGamesScreen"));
+const DailyTasksScreen = lazy(() => import("./pages/DailyTasksScreen"));
+const CalmModeScreen = lazy(() => import("./pages/CalmModeScreen"));
+const SensoryScannerScreen = lazy(() => import("./pages/SensoryScannerScreen"));
+const RoutineBuilderScreen = lazy(() => import("./pages/RoutineBuilderScreen"));
+const ParentWellnessScreen = lazy(() => import("./pages/ParentWellnessScreen"));
+const SleepScreen = lazy(() => import("./pages/SleepScreen"));
+const SiblingGuideScreen = lazy(() => import("./pages/SiblingGuideScreen"));
+const ProfilesScreen = lazy(() => import("./pages/ProfilesScreen"));
+const DoctorConnectScreen = lazy(() => import("./pages/DoctorConnectScreen"));
+const VisualScheduleScreen = lazy(() => import("./pages/VisualScheduleScreen"));
+const RewardsScreen = lazy(() => import("./pages/RewardsScreen"));
+const CalmToolkitScreen = lazy(() => import("./pages/CalmToolkitScreen"));
+const RemindersScreen = lazy(() => import("./pages/RemindersScreen"));
+const BackupScreen = lazy(() => import("./pages/BackupScreen"));
+const SettingsScreen = lazy(() => import("./pages/SettingsScreen"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
+const ScreenFallback = () => (
+  <div className="flex min-h-screen items-center justify-center bg-app-canvas">
+    <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+  </div>
+);
+
 const AuthedRoutes = () => {
   const { user, initializing } = useAuth();
-  if (initializing) return null;
+  if (initializing) return <ScreenFallback />;
   if (!user) {
     return (
       <Routes>
@@ -55,34 +64,35 @@ const AuthedRoutes = () => {
   return (
     <>
       <ReminderWatcher />
-      <Routes>
-        <Route path="/" element={<Index />} />
-        <Route path="/capture" element={<CaptureScreen />} />
-        <Route path="/questionnaire" element={<QuestionnaireScreen />} />
-        <Route path="/analyzing" element={<AnalyzingScreen />} />
-        <Route path="/results" element={<ResultsScreen />} />
-        <Route path="/parents-guidance" element={<ParentsGuidanceScreen />} />
-        <Route path="/history" element={<HistoryScreen />} />
-        <Route path="/progress" element={<ProgressDashboard />} />
-        <Route path="/therapy-games" element={<TherapyGamesScreen />} />
-        <Route path="/daily-tasks" element={<DailyTasksScreen />} />
-        <Route path="/calm-mode" element={<CalmModeScreen />} />
-        <Route path="/sensory-scanner" element={<SensoryScannerScreen />} />
-        <Route path="/routine-builder" element={<RoutineBuilderScreen />} />
-        <Route path="/parent-wellness" element={<ParentWellnessScreen />} />
-        <Route path="/sleep" element={<SleepScreen />} />
-        <Route path="/sibling-guide" element={<SiblingGuideScreen />} />
-        <Route path="/doctor-connect" element={<DoctorConnectScreen />} />
-        <Route path="/profiles" element={<ProfilesScreen />} />
-
-        <Route path="/visual-schedule" element={<VisualScheduleScreen />} />
-        <Route path="/rewards" element={<RewardsScreen />} />
-        <Route path="/calm-toolkit" element={<CalmToolkitScreen />} />
-        <Route path="/reminders" element={<RemindersScreen />} />
-        <Route path="/backup" element={<BackupScreen />} />
-        <Route path="/settings" element={<SettingsScreen />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={<ScreenFallback />}>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/capture" element={<CaptureScreen />} />
+          <Route path="/questionnaire" element={<QuestionnaireScreen />} />
+          <Route path="/analyzing" element={<AnalyzingScreen />} />
+          <Route path="/results" element={<ResultsScreen />} />
+          <Route path="/parents-guidance" element={<ParentsGuidanceScreen />} />
+          <Route path="/history" element={<HistoryScreen />} />
+          <Route path="/progress" element={<ProgressDashboard />} />
+          <Route path="/therapy-games" element={<TherapyGamesScreen />} />
+          <Route path="/daily-tasks" element={<DailyTasksScreen />} />
+          <Route path="/calm-mode" element={<CalmModeScreen />} />
+          <Route path="/sensory-scanner" element={<SensoryScannerScreen />} />
+          <Route path="/routine-builder" element={<RoutineBuilderScreen />} />
+          <Route path="/parent-wellness" element={<ParentWellnessScreen />} />
+          <Route path="/sleep" element={<SleepScreen />} />
+          <Route path="/sibling-guide" element={<SiblingGuideScreen />} />
+          <Route path="/doctor-connect" element={<DoctorConnectScreen />} />
+          <Route path="/profiles" element={<ProfilesScreen />} />
+          <Route path="/visual-schedule" element={<VisualScheduleScreen />} />
+          <Route path="/rewards" element={<RewardsScreen />} />
+          <Route path="/calm-toolkit" element={<CalmToolkitScreen />} />
+          <Route path="/reminders" element={<RemindersScreen />} />
+          <Route path="/backup" element={<BackupScreen />} />
+          <Route path="/settings" element={<SettingsScreen />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
       <BottomNav />
     </>
   );
@@ -109,6 +119,5 @@ const App = () => (
     </ThemeProvider>
   </QueryClientProvider>
 );
-
 
 export default App;
