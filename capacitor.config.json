@@ -1,0 +1,9 @@
+{
+  "appId": "app.lovable.cd1a680fed58448bbc17e9990658d73b",
+  "appName": "ASD Early Screening",
+  "webDir": "dist",
+  "server": {
+    "url": "https://cd1a680f-ed58-448b-bc17-e9990658d73b.lovableproject.com?forceHideBadge=true",
+    "cleartext": true
+  }
+}
