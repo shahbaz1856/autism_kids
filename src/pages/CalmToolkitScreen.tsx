@@ -157,7 +157,7 @@ const CalmToolkitScreen = ({ embedded = false }: { embedded?: boolean } = {}) =>
           </div>
         </CardContent>
       </Card>
-    </ScreenLayout>
+    </Wrapper>
   );
 };
 
