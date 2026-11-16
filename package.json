@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "postinstall": "node -e \"const fs=require('fs'),path=require('path');const s=path.join('node_modules','@tensorflow','tfjs-tflite','wasm','tflite_web_api_client.js'),d=path.join('node_modules','@tensorflow','tfjs-tflite','dist','tflite_web_api_client.js');if(fs.existsSync(s)&&!fs.existsSync(d))fs.copyFileSync(s,d);\""
   },
   "dependencies": {
     "@capacitor/android": "^8.1.0",
